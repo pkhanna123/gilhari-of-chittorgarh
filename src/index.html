@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Gilhari of Chittorgarh: a squirrel's-eye view of the fort</title><meta name="description" content="Explore Chittorgarh Fort in 3D as a squirrel. Real map layout, temples, palaces, towers, and timed tasks from the fort's history."><meta property="og:title" content="Gilhari of Chittorgarh"><meta property="og:description" content="A free 3D first-person game: be a squirrel in Chittorgarh Fort. Created and made by Parikshit Khanna."><style>/*CSS*/</style></head><body>
+<canvas id="c"></canvas>
+<div id="hud" hidden>
+ <div id="tl"><b id="place">Chittorgarh Fort</b><i id="sub"></i><div id="stats"><span id="sP"></span><span id="sN"></span><span id="sS"></span></div><em id="rank"></em></div>
+ <div id="tr"><canvas id="mini" width="180" height="180"></canvas><div id="compass"></div></div>
+ <div id="task" hidden><b id="tkT"></b><span id="tkC"></span><u><s id="tkBar"></s></u><i id="tkTime"></i></div>
+ <div id="dot"></div><div id="prompt"></div><div id="card" hidden></div><div id="toast"></div><div id="warn" hidden>HAWK! Take cover</div>
+ <nav id="nav"><button data-a="view">View<kbd>V</kbd></button><button data-a="time">Time<kbd>T</kbd></button><button data-a="map">Map<kbd>M</kbd></button><button data-a="journal">Journal<kbd>J</kbd></button><button data-a="tasks">Tasks<kbd>K</kbd></button><button data-a="menu">Menu<kbd>P</kbd></button></nav>
+ <footer>Created and made by Parikshit Khanna</footer>
+</div>
+<div id="dlg" hidden></div><div id="panel" hidden></div>
+<div id="touch" hidden><div id="joy"><i></i></div><button id="tRun">Run</button><button id="tDo">Do</button><button id="tJump">Jump</button></div>
+<div id="title"><div class="card"><p class="by">Created and made by Parikshit Khanna</p><h1>Gilhari of Chittorgarh</h1><p class="hi">चित्तौड़गढ़ की गिलहरी</p><p class="sub">Be a squirrel. Explore the whole fort. Help its kings and queens.</p>
+<p id="intro"></p><div id="load"><u><s id="lbar"></s></u><span id="ltxt">Building the fort…</span></div>
+<div id="vrow"><span>Play as</span><button data-v="0">Squirrel's eyes · first person</button><button data-v="1">Follow the squirrel · third person</button></div>
+<div id="qrow"><span>Picture quality</span><button data-q="low">Fast</button><button data-q="med">Balanced</button><button data-q="high">Best</button></div>
+<button id="go" disabled>Enter the fort</button>
+<p class="keys"><b>W A S D</b> move · <b>Mouse</b> look · <b>Shift</b> sprint · <b>Space</b> jump · run into any wall to <b>climb</b> · <b>E</b> talk or act · <b>V</b> squirrel view / third person</p>
+<small>The map layout comes from OpenStreetMap, at half distance. Buildings are hand-modelled likenesses, not surveys. The people and their requests are a made-up story woven around real history; legends are marked as legends. This is not an official guide.</small></div></div>
+<div id="fade"></div><script>/*JS*/</script></body></html>
