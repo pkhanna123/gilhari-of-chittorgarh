@@ -23,7 +23,7 @@ V view, T time of day, M map, J journal, K tasks, P menu, Q chirp, X give up a t
 
 ## Honest notes
 
-- Stone and ground textures are real photo scans (Poly Haven, CC0). History cards carry real photos of the monuments from Wikimedia Commons, credited on each card.
+- Stone and ground textures are real photo scans, and the sky is a real 360° photo for each time of day (Poly Haven, CC0). History cards carry real photos of the monuments from Wikimedia Commons, credited on each card.
 - Buildings are hand-modelled likenesses, not surveys. Distances are halved so the fort is fun to cross.
 - The people's requests are fiction set around real history. Legends (Padmini, Bhima, Bappa Rawal's capture of the fort) are marked as legend or tradition in the text.
 - This is not an official guide to the monument.

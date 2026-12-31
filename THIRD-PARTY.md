@@ -8,6 +8,10 @@
 | Baloo 2 font | Ek Type | SIL Open Font Licence 1.1 |
 | esbuild (build tool only) | Evan Wallace | MIT |
 
+## Sky photos (Poly Haven, CC0)
+
+Four 360° sky photos from https://polyhaven.com, resized: `belfast_sunset_puresky` (morning), `kloofendal_48d_partly_cloudy_puresky` (noon), `evening_road_01_puresky` (evening), `qwantani_night_puresky` (night).
+
 ## Textures (Poly Haven, CC0)
 
 sandstone_blocks_05, rough_block_wall, plaster_grey_04, white_rough_plaster, red_sandstone_pavement, bark_brown_02, sparse_grass, dry_ground_rocks, rock_face_03, gravelly_sand. From https://polyhaven.com, CC0 (public domain), resized to 1024 px.

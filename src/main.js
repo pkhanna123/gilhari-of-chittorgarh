@@ -43,7 +43,7 @@ async function init(){
  prog(70,'Setting every stone…');await tick();B.finish(scene,mats);
  // temple flags
  {const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([0,0,0,.9,-.16,0,0,-.42,0],3));g.computeVertexNormals();const fm=new THREE.MeshStandardMaterial({color:0xe8701a,side:THREE.DoubleSide,roughness:.8});G.flags=B.flags.map(f=>{const m=new THREE.Mesh(g,fm);m.position.set(f[0],f[2],f[1]);scene.add(m);return m})}
- prog(78,'Lighting the sky…');await tick();E=makeEnv(scene,renderer,T,Q);G.E=E;E.setTime(TIMES[S.time]||TIMES.gold,true);
+ prog(78,'Lighting the sky…');await tick();E=makeEnv(scene,renderer,T,Q);G.E=E;await E.ready;E.setTime(TIMES[S.time]||TIMES.gold,true);
  prog(86,'Growing grass, waking the animals…');await tick();grass=makeGrass(scene,T,Q);animals=makeAnimals(scene,T,B,Q,SITES);sq=makeSquirrel();scene.add(sq.group);paws=makePaws(camera);
  prog(93,'Calling the people of the fort…');await tick();setupPeople();setupNuts();setupMarkers();drawBigMap();
  if(Q.post){try{const rt=new THREE.WebGLRenderTarget(innerWidth,innerHeight,{type:THREE.HalfFloatType,samples:4});composer=new EffectComposer(renderer,rt);
