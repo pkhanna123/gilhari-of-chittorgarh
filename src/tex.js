@@ -81,7 +81,7 @@ export function materials(){
   cloth:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9,side:THREE.DoubleSide}),
   dark:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.35,metalness:.1}),
  };
- photo(M.stone,p_stone,p_stone_n,.42,1.1);photo(M.rubble,p_rubble,p_rubble_n,.36,1.2);photo(M.plaster,p_plaster,p_plaster_n,.4,.9);photo(M.white,p_white,p_white_n,.3,.5,'#fffaf0');photo(M.pave,p_pave,p_pave_n,.45,1);photo(M.bark,p_bark,p_bark_n,1,1.2);
+ photo(M.stone,p_stone,p_stone_n,.42,1.1);photo(M.rubble,p_rubble,p_rubble_n,.36,1.2);photo(M.plaster,p_plaster,p_plaster_n,.4,.9);photo(M.white,p_white,p_white_n,.3,.5,'#f0dfbd');photo(M.pave,p_pave,p_pave_n,.45,1);photo(M.bark,p_bark,p_bark_n,1,1.2);
  return M}
 export function groundTextures(){return{grass:ptx(p_grass,1),dirt:ptx(p_dirt,1),rock:ptx(p_rock,1),road:ptx(p_road,1)};
  const mkg=(cols,f,dots)=>tx(cv(512,512,(g,w,h)=>{const n=tnoise(w,h,8,5),n2=tnoise(w,h,64,2);const A=new THREE.Color(cols[0]),B=new THREE.Color(cols[1]);const o=g.createImageData(w,h);for(let i=0;i<w*h;i++){const t=clamp((n[i]-.3)*2.5,0,1),k=.8+n2[i]*.4;const c=A.clone().lerp(B,t);o.data[i*4]=Math.pow(clamp(c.r*k,0,1),1/2.2)*255;o.data[i*4+1]=Math.pow(clamp(c.g*k,0,1),1/2.2)*255;o.data[i*4+2]=Math.pow(clamp(c.b*k,0,1),1/2.2)*255;o.data[i*4+3]=255}g.putImageData(o,0,0);dots&&dots(g,w,h)}),1);

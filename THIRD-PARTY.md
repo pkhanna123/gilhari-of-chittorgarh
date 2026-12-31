@@ -8,6 +8,10 @@
 | Baloo 2 font | Ek Type | SIL Open Font Licence 1.1 |
 | esbuild (build tool only) | Evan Wallace | MIT |
 
+## Trees (ez-tree, MIT)
+
+Tree shapes are grown with ez-tree by Daniel Greenheck (https://github.com/dgreenheck/ez-tree, MIT licence) and baked by `tools/bake-trees.mjs`. The two leaf pictures (`src/tree/ash.png`, `src/tree/oak.png`) come from the same project, resized.
+
 ## Sky photos (Poly Haven, CC0)
 
 Four 360° sky photos from https://polyhaven.com, resized: `belfast_sunset_puresky` (morning), `kloofendal_48d_partly_cloudy_puresky` (noon), `evening_road_01_puresky` (evening), `qwantani_night_puresky` (night).

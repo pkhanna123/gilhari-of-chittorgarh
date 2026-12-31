@@ -6,7 +6,7 @@ import {X0,X1,Z0,Z1,PLAIN} from './terrain.js';
 import s_dawn from './sky/dawn.jpg';import s_noon from './sky/noon.jpg';import s_gold from './sky/gold.jpg';import s_night from './sky/night.jpg';
 // real sky photos (Poly Haven, CC0): u = where the sun sits in the photo, g = brightness, fog = horizon colour
 const SKY={dawn:{src:s_dawn,u:.637,g:1.8,fog:[155,143,137]},noon:{src:s_noon,u:.601,g:1.5,fog:[159,164,179]},gold:{src:s_gold,u:.605,g:1.5,fog:[148,158,159]},night:{src:s_night,u:.621,g:.32,fog:[143,150,142]}},VTOP=1126/2048;
-export const TIMES={dawn:7.05,noon:12.3,gold:16.85,night:19.35};
+export const TIMES={dawn:7.6,noon:12.3,gold:16.85,night:19.35};
 export function makeEnv(scene,renderer,T,Q){
  const E={hour:TIMES.gold,target:TIMES.gold,sunDir:new THREE.Vector3(),night:0};
  const sky=new Sky(),U=sky.material.uniforms;
@@ -46,7 +46,7 @@ void main(){vec3 d=normalize(vP);vec3 c=mix(pick(tA,rA,gA,d),pick(tB,rB,gB,d),f)
  {const n=Q.town,g=new THREE.BoxGeometry(1,1,1);g.translate(0,.5,0);const im=new THREE.InstancedMesh(g,new THREE.MeshStandardMaterial({roughness:.9}),n),d=new THREE.Object3D(),c=new THREE.Color();let k=0;for(let i=0;i<n*4&&k<n;i++){const x=R(X0+10,-230),z=R(-700,900),y=T.getH(x,z);if(y>PLAIN+6||Math.abs(fbm(x/60,z/60,2)-.5)<.05)continue;d.position.set(x,y-.3,z);d.scale.set(R(5,11),R(3,9),R(5,11));d.rotation.y=R(.3);d.updateMatrix();im.setMatrixAt(k,d.matrix);im.setColorAt(k,c.set(R()<.6?'#d9d2c2':R()<.5?'#c9b9a0':'#a9b6c2').multiplyScalar(R(.8,1)));k++}im.count=k;im.frustumCulled=false;scene.add(im)}
  // water
  const rip=tx(cv(256,256,(g,w,h)=>{const o=g.createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const a=x/w*6.2832,b=y/h*6.2832,nx=Math.sin(a*3+Math.sin(b*2)*1.2)*.5+Math.sin(a*7+b*5)*.3,ny=Math.sin(b*4+Math.sin(a*3))*.5+Math.sin(b*9-a*4)*.3,i=(y*w+x)*4;o.data[i]=128+nx*70;o.data[i+1]=128+ny*70;o.data[i+2]=255;o.data[i+3]=255}g.putImageData(o,0,0)}),.2,false);
- const wm=new THREE.MeshStandardMaterial({color:0x35443a,roughness:.07,metalness:.62,normalMap:rip,transparent:true,opacity:.93});wm.normalScale.set(.35,.35);E.waterMat=wm;
+ const wm=new THREE.MeshStandardMaterial({color:0x2c3a30,roughness:.16,metalness:.25,normalMap:rip,transparent:true,opacity:.94,envMapIntensity:2.2});wm.normalScale.set(.09,.09);E.waterMat=wm;
  for(const w of T.waters){const s=new THREE.Shape();w.p.forEach((p,i)=>s[i?'lineTo':'moveTo'](p[0],-p[1]));const g=new THREE.ShapeGeometry(s);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,wm);m.position.y=w.y;m.receiveShadow=true;scene.add(m)}
  const pm=new THREE.PMREMGenerator(renderer),es=new THREE.Scene(),esky=new Sky();esky.scale.setScalar(1000);es.add(esky);let envRT=null,envHour=-99;
  const C=(a,b,t)=>new THREE.Color(a).lerp(new THREE.Color(b),t);
@@ -57,9 +57,9 @@ void main(){vec3 d=normalize(vP);vec3 c=mix(pick(tA,rA,gA,d),pick(tB,rB,gB,d),f)
   // at night the moon takes over as the key light
   const moon=new THREE.Vector3(-.45,.72,.35).normalize(),ld=night>.6?moon:E.sunDir.clone().setY(Math.max(E.sunDir.y,.06)).normalize();E.lightDir=ld;
   sun.color.copy(C('#ffb070','#fff4e4',clamp(elDeg/30,0,1))).lerp(new THREE.Color('#9fb6e6'),night);sun.intensity=lerp(lerp(2.2,3.4,clamp(elDeg/35,0,1)),1.1,night);
-  hemi.color.copy(C('#c9d6ee','#6f86c2',night));hemi.groundColor.copy(C('#8a7a5a','#39405a',night));hemi.intensity=lerp(.75,1.7,night);
+  hemi.color.copy(C('#c9d6ee','#6f86c2',night));hemi.groundColor.copy(C('#8a7a5a','#39405a',night));hemi.intensity=lerp(lerp(.75,1.2,low),1.7,night);
   {let rem=E.target-h;if(rem<0)rem+=24;sk(E.from,E.key,clamp(1-rem/E.span,0,1))}scene.fog.density=lerp(.00055,.0010,low)*(Q.fog||1);
-  renderer.toneMappingExposure=lerp(1.05,1.5,night);E.stars.material.opacity=night*.9;cu.uC.value.copy(C(C('#ffffff','#ffd0a0',low),'#3a4666',night));cu.uA.value=lerp(.75,.5,night);
+  renderer.toneMappingExposure=lerp(1.05+.2*low,1.5,night);E.stars.material.opacity=night*.9;cu.uC.value.copy(C(C('#ffffff','#ffd0a0',low),'#3a4666',night));cu.uA.value=lerp(.75,.5,night);
   scene.environmentIntensity=lerp(.17,.5,night)}
  E.setTime=(h,instant)=>{E.from=instant?keyOf(h):(su.f.value>.5?E.key:E.from);E.key=keyOf(h);let sp=h-E.hour;if(sp<0)sp+=24;E.span=Math.max(sp,.01);E.target=h;if(instant){E.hour=h;apply(h);bake()}};
  function bake(){if(envRT)envRT.dispose();envRT=pm.fromScene(es,0,1,2000);scene.environment=envRT.texture;envHour=E.hour}

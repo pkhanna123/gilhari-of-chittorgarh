@@ -17,9 +17,9 @@ import {WIKI} from './wiki.js';
 const pic=id=>WIKI[id]?`<img src="${WIKI[id].src}" alt=""><small>Photo: ${WIKI[id].by}, ${WIKI[id].lic}, Wikimedia Commons</small>`:'';
 import {initAudio,sfx,say,hush,A,setVol,setMusic} from './audio.js';
 const $=s=>document.querySelector(s),qs=new URLSearchParams(location.search),SAVE='gilhari-chittor-v1';
-const QS={low:{pr:.75,aa:false,shadow:1024,shadowR:38,grass:26000,grassTile:10,trees:260,town:250,langurs:6,peacocks:3,birds:24},
- med:{pr:1,aa:true,post:1,shadow:2048,shadowR:58,grass:70000,grassTile:13,trees:520,town:500,langurs:12,peacocks:6,birds:48},
- high:{pr:Math.min(devicePixelRatio||1,1.5),aa:true,shadow:4096,shadowR:72,grass:140000,grassTile:16,trees:800,town:800,langurs:16,peacocks:8,birds:72,post:2}};
+const QS={low:{pr:.75,aa:false,shadow:1024,shadowR:38,grass:26000,grassTile:10,trees:360,treeNear:45,town:250,langurs:6,peacocks:3,birds:24},
+ med:{pr:1,aa:true,post:1,shadow:2048,shadowR:58,grass:70000,grassTile:13,trees:900,town:500,langurs:12,peacocks:6,birds:48},
+ high:{pr:Math.min(devicePixelRatio||1,1.5),aa:true,shadow:4096,shadowR:72,grass:140000,grassTile:16,trees:1400,treeNear:140,town:800,langurs:16,peacocks:8,birds:72,post:2}};
 let S={disc:[],nuts:[],tasks:{},met:[],time:'gold',view:0};try{Object.assign(S,JSON.parse(localStorage.getItem(SAVE)||'{}'))}catch{}
 const save=()=>{try{localStorage.setItem(SAVE,JSON.stringify(S))}catch{}};
 const qn=QS[qs.get('q')]?qs.get('q'):QS[S.q]?S.q:'med',Q=QS[qn],TOUCH=qs.has('touch')||(matchMedia('(pointer:coarse)').matches&&!qs.has('desk'));
@@ -39,7 +39,7 @@ async function init(){
  prog(6,'Mixing stone, lime and brass…');await tick();const mats=materials();
  prog(16,'Raising the hill from the real map…');await tick();B=makeBuilder();B.mats=mats;T=makeTerrain(map,padsFor());scene.add(T.mesh);G.T=T;G.B=B;
  prog(38,'Building gates, towers, temples and palaces…');await tick();buildFort(B,T,map);
- prog(62,'Planting neem and babool…');await tick();reseed(4242);trees=makeTrees(scene,T,B,Q,SITES);
+ prog(62,'Planting neem and babool…');await tick();reseed(4242);trees=makeTrees(scene,T,B,Q,SITES);G.trees=trees;
  prog(70,'Setting every stone…');await tick();B.finish(scene,mats);
  // temple flags
  {const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([0,0,0,.9,-.16,0,0,-.42,0],3));g.computeVertexNormals();const fm=new THREE.MeshStandardMaterial({color:0xe8701a,side:THREE.DoubleSide,roughness:.8});G.flags=B.flags.map(f=>{const m=new THREE.Mesh(g,fm);m.position.set(f[0],f[2],f[1]);scene.add(m);return m})}
@@ -191,7 +191,7 @@ function start(){initAudio();G.setView(S.view);$('#title').style.display='none';
 $('#go').onclick=start;G.start=start;G.talk=talk;G.startTask=startTask;G.endTask=endTask;
 // ---------------------------------------------------------------- loop
 let hudT=0,fa=0,ft=16,prN=Q.pr;
-function sim(dt){G.t+=dt;if(G.mode=='play')move(dt);cam(dt);E.update(dt,G.t,camera.position);trees.wind.value=G.t;grass.update(G.t,camera.position,P);animals.update(dt,G.t,P);updateNuts(G.t);updateHawk(dt);if(G.mode=='play')updateTask(dt);
+function sim(dt){G.t+=dt;if(G.mode=='play')move(dt);cam(dt);E.update(dt,G.t,camera.position);trees.wind.value=G.t;trees.update(camera.position);grass.update(G.t,camera.position,P);animals.update(dt,G.t,P);updateNuts(G.t);updateHawk(dt);if(G.mode=='play')updateTask(dt);
  for(const p of people){const d=Math.hypot(p.x-P.x,p.z-P.z);if(d<40){const want=Math.atan2(P.x-p.x,P.z-p.z)+Math.PI;if(d<9)p.m.g.rotation.y+=angd(p.m.g.rotation.y,want)*Math.min(1,dt*3);p.m.body.rotation.z=Math.sin(G.t*.9+p.ph)*.012;p.m.head.rotation.x=d<6?clamp((p.y+1.6-P.y-.2)/Math.max(d,.5)*.5,-.2,.75):0;p.m.head.rotation.y=Math.sin(G.t*.5+p.ph)*.12}p.m.mk.rotation.y=G.t*2;p.m.mk.position.y=2.25+Math.sin(G.t*2+p.ph)*.06;p.m.mk.material.color.set(done(p.d.task.id)?0x7fd67f:0xffc83a);p.m.mk.material.emissive.set(done(p.d.task.id)?0x208a20:0xffa000);p.m.mk.visible=!G.task||G.task.person==p}
  for(const b of beams)if(b.m.visible){b.ic.rotation.y=G.t*3;b.ic.position.y=.55+Math.sin(G.t*4)*.08}for(const f of fires){f.scale.set(1+Math.sin(G.t*13+f.position.x)*.15,1+Math.sin(G.t*17)*.2,1)}
  G.flags.forEach((f,i)=>{f.rotation.y=.6+Math.sin(G.t*1.6+i)*.5;f.scale.y=1+Math.sin(G.t*7+i)*.08});for(const b of B.bells)if(b.t>0)b.t-=dt;
