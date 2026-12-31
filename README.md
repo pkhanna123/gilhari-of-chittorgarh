@@ -3,7 +3,9 @@
 A free 3D browser game. You are an Indian palm squirrel exploring Chittorgarh Fort, Rajasthan.
 **Created and made by Parikshit Khanna.**
 
-Open `Gilhari of Chittorgarh.html` in Chrome or Edge. It is one file and needs no internet.
+**Play it here: https://pkhanna123.github.io/gilhari-of-chittorgarh/**
+
+Or build it yourself (see Build below) and open `docs/index.html`. It is one file and needs no internet.
 
 ## What is in it
 
